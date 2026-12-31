@@ -1,0 +1,37 @@
+# Example for backfill-from-ado.py. All names are made up. Keep your own file next to your cards.
+source_of_truth: ado          # with any other value the backfill refuses to run
+organization: https://dev.azure.com/example
+project: Web Shop
+
+# One entry per workflow file. The key and the states come from that file.
+levels:
+  - workflow: features/workflow.md
+    types: { User Story: "", Bug: bug }      # work item type: `type` of the card, or "" for none
+    columns:                                 # state: board columns, today's and older names
+      ready: [New, Backlog]
+      build: [Doing, Active]
+      live: [Done]
+    states:                                  # state: ADO states, for changes made without a board column
+      ready: [New]
+      build: [Active]
+      live: [Closed]
+  - workflow: epics/workflow.md
+    types: { Epic: "" }
+    columns: { idea: [New], build: [Active], live: [Done] }
+    states: { idea: [New], build: [Active], live: [Closed] }
+
+ignore_states: [Removed]      # items in these states get no card; an existing card is deleted
+
+people:                       # email or display name: short name. Email addresses are never written.
+  alice@example.com: alice
+
+blocked_tag: Blocked          # optional: this tag becomes `blocked: true` instead of a label
+
+fields:                       # optional: further ADO fields that become a field of the card
+  reported_by: Custom.ReportedBy
+
+body:                         # optional: further ADO fields that become a part of the text
+  Steps to reproduce: Microsoft.VSTS.TCM.ReproSteps
+  Acceptance criteria: Microsoft.VSTS.Common.AcceptanceCriteria
+
+keep_in_ado: []               # optional: ids of large attachments that are linked instead of downloaded
