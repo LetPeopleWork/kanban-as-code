@@ -30,8 +30,8 @@ clone is, or clone `https://github.com/LetPeopleWork/kanban-as-code`. Below, `$K
 1. **Check the tools.** `uv --version`, `az --version`, and `az extension show --name azure-devops`. The person signs in
    themselves, with `az login` or `az devops login`. Never ask for a token.
 2. **Check where the cards go.** A git repository with at least one commit. Items often name customers, so ask whether it is private.
-   Check `git rev-parse --show-object-format`: with `sha256` some tools cannot read the repository yet, Lighthouse among them. If it is
-   still empty, create it again with `sha1`.
+   Check `git rev-parse --show-object-format` too. Many git tools and CI steps cannot read the newer `sha256` format yet, and a
+   repository cannot be converted later, so `sha1` is the safe choice.
 3. **Agree on the levels.** Usually one workflow file per level, for example `features/workflow.md` and `epics/workflow.md`, each with
    its own `key`. Write them with the person: states, WIP, policies and SLE are their decisions. The format is in `$KAC/SPEC.md`.
 4. **Write `mapping.yaml`** next to the workflow folders, starting from the example. To see the types, columns and states in use:
