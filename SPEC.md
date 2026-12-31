@@ -265,6 +265,7 @@ The work and its whole history stay in the repo when a tool goes away.
 - Should the standard name one way to mark entries that a tool rebuilt, for example from git?
 - How does a team discard a card it will not do? Delete the file, or move it to a `done` state with a reason?
 - What is the right file layout when a team wants one board across many repos?
+- Should a workflow file be able to list its types next to its states, for example `types: [story, bug]`? The cards keep their `type` field. With an optional list a tool could catch a misspelled type and offer the types to filter by; without one, `type` stays free text as today.
 
 ## Changelog
 
