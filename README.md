@@ -13,7 +13,7 @@ Site: https://kanban-as-code.letpeople.work
 | `SPEC.md` | The standard |
 | `kanban/` | This repo's own board, the first example |
 | `examples/` | Sample boards and work items |
-| `skills/` | Setup skills for agents |
+| `skills/` | Skills for agents |
 | `tools/` | Small helpers that connect tools to the files |
 | `site/` | Source of the website, deployed by GitHub Pages |
 
