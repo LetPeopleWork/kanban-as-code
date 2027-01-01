@@ -35,6 +35,7 @@ from markdownify import markdownify
 from kanban_cards import Workflow, blocks, card_problems, read_yaml, scalar, split
 
 KEEP = "<!-- keep -->"
+SECONDS, TRIES = 120, 3
 ATTACHMENT = re.compile(
     r"(?:https?://[^\s\"'()<>]*?_apis/wit/attachments|\x06)/([0-9a-fA-F-]{36})(?:\?fileName=([^\s\"'()<>&]*))?[^\s\"'()<>]*", re.I)
 OUR_FILE = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}-")
@@ -63,11 +64,20 @@ class Ado:
                 json.dump(body, f)
                 f.flush()
                 cmd += ["--http-method", "POST", "--in-file", f.name]
-            done = subprocess.run(cmd, capture_output=True, text=True)
+            done = self.run(cmd, resource)
         if done.returncode:
             stop(f"Azure DevOps did not answer ({resource}). If you are not signed in, run `az login` "
                  f"or `az devops login`.\n{done.stderr.strip()[:600]}")
         return None if out_file else json.loads(done.stdout)
+
+    def run(self, cmd, resource):
+        """Every call only reads, so one that hangs can be asked again."""
+        for _ in range(TRIES):
+            try:
+                return subprocess.run(cmd, capture_output=True, text=True, timeout=SECONDS)
+            except subprocess.TimeoutExpired:
+                print(f"No answer for {SECONDS} seconds ({resource}), asking again ...", file=sys.stderr)
+        stop(f"Azure DevOps did not answer {TRIES} times in a row ({resource}). Try again later.")
 
     def pages(self, resource, query=(), version="7.1"):
         """Follow the pages to the last one. A page that is not marked as last must lead on."""
