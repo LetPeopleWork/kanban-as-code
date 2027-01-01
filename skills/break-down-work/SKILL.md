@@ -11,6 +11,8 @@ the skill [`kanban-as-code`](../kanban-as-code/SKILL.md).
 ## 1. Read
 
 - The card to break down, its `parent`, and everything that names it as `parent`. What exists already is part of the answer.
+- **Earlier decisions.** Search the documents the card links to, and the repository the work is about, for the ID and the title of the card.
+  What was decided or ruled out there counts. Where the card and a decision disagree, say so in the proposal.
 - The workflow file of its own level, and that of the level **below**, which is where the new cards go. If it is not clear which one that is, ask.
 - The **definition of value** of the level below: what makes an item there worth finishing on its own. Teams write it in the text of the workflow file.
   It is not part of the standard yet, so it may be missing. Then ask: "What can somebody see or use when one of these is done?" Offer
